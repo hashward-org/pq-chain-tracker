@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hashward-org/pq-chain-tracker/data/chains.schema.json",
+  "title": "Post-quantum status of blockchains",
+  "type": "object",
+  "required": ["reviewed", "statuses", "chains"],
+  "properties": {
+    "reviewed": { "type": "string", "format": "date", "description": "When every entry was last checked against its sources" },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "description"],
+        "properties": { "label": { "type": "string" }, "description": { "type": "string" } }
+      }
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "ticker", "layer", "status", "summary", "schemes", "sources"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "ticker": { "type": "string" },
+          "layer": { "enum": ["L1", "L2"] },
+          "status": { "enum": ["live", "testnet", "proposal", "research", "none"] },
+          "summary": { "type": "string", "description": "What is true today, in one to three sentences" },
+          "schemes": { "type": "string", "description": "Signature schemes in use or proposed" },
+          "proposals": { "type": "string", "description": "Formal proposals, with their state" },
+          "note": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "url"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "date": { "type": "string", "format": "date" },
+                "secondary": { "type": "boolean", "description": "A press report rather than a primary source" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

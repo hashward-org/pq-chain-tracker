@@ -1,0 +1,402 @@
+{
+  "reviewed": "2026-12-07",
+  "statuses": {
+    "live": {
+      "label": "Live",
+      "description": "Post-quantum signatures can be used on mainnet today, at least as an opt-in."
+    },
+    "testnet": {
+      "label": "Testnet",
+      "description": "Post-quantum signatures run on a test or dev network. Mainnet is still classical."
+    },
+    "proposal": {
+      "label": "Proposal",
+      "description": "A formal improvement proposal or draft specification exists. Not running on a network."
+    },
+    "research": {
+      "label": "Research",
+      "description": "Published research, a roadmap or stated intent. No formal proposal yet."
+    },
+    "none": {
+      "label": "No public plan",
+      "description": "No post-quantum plan from the chain's core team was found."
+    }
+  },
+  "chains": [
+    {
+      "name": "QRL",
+      "ticker": "QRL",
+      "layer": "L1",
+      "status": "live",
+      "summary": "Mainnet has used the hash-based XMSS signature since June 2018. QRL 2.0 (Zond), an EVM-like proof-of-stake chain using ML-DSA, launched Testnet V2 on 31 March 2026; its mainnet waits on a full audit.",
+      "schemes": "XMSS (1.x); ML-DSA on the 2.0 testnet",
+      "sources": [
+        {
+          "title": "QRL: Celebrating 8 years",
+          "url": "https://www.theqrl.org/blog/celebrating-8-years/",
+          "date": "2026-06-26"
+        },
+        {
+          "title": "QRL launches Testnet V2",
+          "url": "https://www.theqrl.org/press/qrl-launches-testnet-v2-for-its-postquantum-evmfriendly-blockchain/",
+          "date": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "name": "Algorand",
+      "ticker": "ALGO",
+      "layer": "L1",
+      "status": "live",
+      "summary": "State proofs have used Falcon since 2022. Native opt-in Falcon-1024 accounts went live on mainnet in August 2026 (v5.0.0); Falcon-512 and post-quantum multisig are planned for the end of 2026.",
+      "schemes": "Ed25519 by default; Falcon-1024 accounts opt-in; Falcon state proofs",
+      "sources": [
+        {
+          "title": "Algorand post-quantum roadmap",
+          "url": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+          "date": "2026-09-04"
+        },
+        {
+          "title": "Algorand: post-quantum technology",
+          "url": "https://algorand.co/technology/post-quantum"
+        }
+      ]
+    },
+    {
+      "name": "NEAR",
+      "ticker": "NEAR",
+      "layer": "L1",
+      "status": "live",
+      "summary": "nearcore 2.13 added ML-DSA-65 (FIPS 204) as a third key type in July 2026. Accounts can rotate to it and keep their address; Fireblocks rotated a mainnet account. Validators and consensus are still classical.",
+      "schemes": "Ed25519, secp256k1, ML-DSA-65 (opt-in)",
+      "proposals": "NEP-645, merged 21 July 2026",
+      "sources": [
+        {
+          "title": "NEP-645",
+          "url": "https://github.com/near/neps/pull/645",
+          "date": "2026-07-21"
+        },
+        {
+          "title": "Fireblocks: post-quantum key rotation on NEAR",
+          "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near",
+          "date": "2026-10-01"
+        }
+      ]
+    },
+    {
+      "name": "Starknet",
+      "ticker": "STRK",
+      "layer": "L2",
+      "status": "live",
+      "summary": "Every Starknet account is a contract, so Falcon-512 accounts from OpenZeppelin and S2morrow can be deployed today, though they are unaudited and experimental. StarkWare's roadmap moves the protocol's own primitives next.",
+      "schemes": "ECDSA over the STARK curve by default; Falcon-512 account contracts opt-in",
+      "note": "Live as app-level account contracts, not a protocol key type.",
+      "sources": [
+        {
+          "title": "StarkWare: Starknet's quantum edge",
+          "url": "https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/",
+          "date": "2026-07-20"
+        },
+        {
+          "title": "The Block: Starknet post-quantum roadmap",
+          "url": "https://www.theblock.co/post/406677/starkware-unveils-starknet-post-quantum-roadmap-calling-it-cryptos-strongest-to-date",
+          "date": "2026-06-30",
+          "secondary": true
+        }
+      ]
+    },
+    {
+      "name": "Sui",
+      "ticker": "SUI",
+      "layer": "L1",
+      "status": "testnet",
+      "summary": "Native ML-DSA-65 accounts are available on testnet, with mainnet targeted for Q1 2027 and SLH-DSA vaults for the first half of 2027.",
+      "schemes": "Ed25519, secp256k1, secp256r1, zkLogin",
+      "sources": [
+        {
+          "title": "Sui: Making Sui quantum-ready",
+          "url": "https://www.sui.io/blog/making-sui-quantum-ready",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "name": "Polygon PoS",
+      "ticker": "POL",
+      "layer": "L1",
+      "status": "testnet",
+      "summary": "Native post-quantum signatures are live on a Polygon devnet, with the Amoy testnet next and mainnet after: an ML-DSA-65 precompile in a coming hard fork, then SLH-DSA.",
+      "schemes": "ECDSA secp256k1",
+      "sources": [
+        {
+          "title": "Polygon: post-quantum readiness",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "name": "Tron",
+      "ticker": "TRX",
+      "layer": "L1",
+      "status": "testnet",
+      "summary": "TIP-899 adds FN-DSA-512 and ML-DSA-44 signatures, off by default and switched on by governance. The reference implementation runs on the Nile testnet; mainnet needs an external audit first.",
+      "schemes": "ECDSA secp256k1",
+      "proposals": "TIP-899 (Draft)",
+      "sources": [
+        {
+          "title": "TIP-899: Post-Quantum Signature Support",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin",
+      "ticker": "BTC",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "Two draft proposals, nothing activated. BIP-360 (Pay-to-Merkle-Root) adds an output with no key-path spend; BIP-361 proposes a phased sunset of legacy ECDSA and Schnorr spends.",
+      "schemes": "ECDSA secp256k1; Schnorr (BIP-340)",
+      "proposals": "BIP-360 and BIP-361, both Draft",
+      "sources": [
+        {
+          "title": "BIP-360: Pay-to-Merkle-Root",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+          "date": "2024-12-18"
+        },
+        {
+          "title": "BIP-361: Post-Quantum Migration and Legacy Signature Sunset",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+          "date": "2026-02-11"
+        }
+      ]
+    },
+    {
+      "name": "Ethereum",
+      "ticker": "ETH",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "The Ethereum Foundation has a post-quantum team and roadmap, planning for Q-day as early as 2030. ML-DSA and Falcon precompiles exist as draft EIPs; post-quantum consensus signatures have run on research devnets.",
+      "schemes": "ECDSA secp256k1 (accounts); BLS12-381 (consensus)",
+      "proposals": "EIP-8051 (ML-DSA) and EIP-8052 (Falcon), both Draft",
+      "sources": [
+        {
+          "title": "pq.ethereum.org",
+          "url": "https://pq.ethereum.org/",
+          "date": "2026-06-27"
+        },
+        {
+          "title": "EF: Protocol priorities",
+          "url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+          "date": "2026-09-07"
+        },
+        {
+          "title": "EIP-8051",
+          "url": "https://eips.ethereum.org/EIPS/eip-8051",
+          "date": "2025-10-15"
+        }
+      ]
+    },
+    {
+      "name": "Solana",
+      "ticker": "SOL",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "SIMD-0416 proposes a Falcon verification syscall. Anza described a post-quantum key registry and a private cluster test with Falcon-512, aiming to secure assets by 31 March 2027. A third-party Winternitz vault program exists today.",
+      "schemes": "Ed25519",
+      "proposals": "SIMD-0416",
+      "sources": [
+        {
+          "title": "Anza: Solana's post-quantum path",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "Jump Crypto: quantum migration paths for Solana",
+          "url": "https://jumpcrypto.com/resources/quantum-migration-paths-for-solana",
+          "date": "2026-04-27"
+        }
+      ]
+    },
+    {
+      "name": "BNB Chain",
+      "ticker": "BNB",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "BEP-713 sets out a four-phase plan starting with a precompile, with testnet targeted for about January 2027 and no mainnet date announced.",
+      "schemes": "ECDSA secp256k1; BLS votes",
+      "proposals": "BEP-713 (open)",
+      "sources": [
+        {
+          "title": "BNB Chain: next steps in post-quantum security",
+          "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "name": "Aptos",
+      "ticker": "APT",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "An opt-in SLH-DSA-SHA2-128s account proposal was merged in December 2025. Not yet enabled on testnet or mainnet according to the sources we could confirm.",
+      "schemes": "Ed25519 by default; secp256k1, secp256r1, keyless",
+      "proposals": "SLH-DSA accounts AIP (PR #642)",
+      "sources": [
+        {
+          "title": "Aptos AIPs PR #642",
+          "url": "https://github.com/aptos-foundation/AIPs/pull/642",
+          "date": "2025-12-10"
+        }
+      ]
+    },
+    {
+      "name": "Cosmos SDK",
+      "ticker": "ATOM",
+      "layer": "L1",
+      "status": "proposal",
+      "summary": "Cosmos SDK v0.55 lets chains run ML-DSA-65 for consensus and account keys. We found no sign the Cosmos Hub itself has adopted it.",
+      "schemes": "secp256k1 (accounts); Ed25519 (validators)",
+      "sources": [
+        {
+          "title": "Cosmos SDK: post-quantum keys",
+          "url": "https://docs.cosmos.network/sdk/next/keys/post-quantum-keys"
+        }
+      ]
+    },
+    {
+      "name": "OP Mainnet",
+      "ticker": "OP",
+      "layer": "L2",
+      "status": "research",
+      "summary": "OP Labs committed to a 10-year timeline to deprecate ECDSA accounts on OP Stack chains by January 2036, subject to governance. The signature scheme isn't chosen yet.",
+      "schemes": "ECDSA secp256k1",
+      "sources": [
+        {
+          "title": "Optimism: a post-quantum roadmap for the Superchain",
+          "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+          "date": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "name": "Base",
+      "ticker": "ETH",
+      "layer": "L2",
+      "status": "research",
+      "summary": "Base calls quantum security a 2027 priority. Its new account transaction type lays groundwork but does not yet add post-quantum signatures.",
+      "schemes": "ECDSA secp256k1",
+      "proposals": "EIP-8430 (Draft, not quantum-specific)",
+      "sources": [
+        {
+          "title": "Cointelegraph: Base on quantum security",
+          "url": "https://cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks",
+          "date": "2026-11-23",
+          "secondary": true
+        }
+      ]
+    },
+    {
+      "name": "Arbitrum One",
+      "ticker": "ARB",
+      "layer": "L2",
+      "status": "research",
+      "summary": "Offchain Labs is reported to be planning a full post-quantum migration in step with Ethereum. We found no primary post yet, only press reports.",
+      "schemes": "ECDSA secp256k1",
+      "sources": [
+        {
+          "title": "BlockBeats report",
+          "url": "https://www.aicoin.com/news-flash/3224761",
+          "date": "2026-12-04",
+          "secondary": true
+        }
+      ]
+    },
+    {
+      "name": "Cardano",
+      "ticker": "ADA",
+      "layer": "L1",
+      "status": "research",
+      "summary": "IOG's 2026 research programme includes quantum-secure replacements for Cardano's signatures, KES and VRF, with timelines not final.",
+      "schemes": "Ed25519 (plus KES, VRF)",
+      "sources": [
+        {
+          "title": "IOG: Cardano Vision 2026",
+          "url": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
+          "date": "2026-06-19"
+        }
+      ]
+    },
+    {
+      "name": "Polkadot",
+      "ticker": "DOT",
+      "layer": "L1",
+      "status": "research",
+      "summary": "Web3 Foundation researchers posted a post-quantum roadmap for Polkadot and JAM, proposing Kusama first. No dates.",
+      "schemes": "sr25519, Ed25519, ECDSA",
+      "sources": [
+        {
+          "title": "Polkadot forum: PQC roadmap",
+          "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+          "date": "2025-06-05"
+        }
+      ]
+    },
+    {
+      "name": "XRP Ledger",
+      "ticker": "XRP",
+      "layer": "L1",
+      "status": "research",
+      "summary": "Ripple published a four-phase plan targeting a full transition no later than 2028, starting with candidate schemes on devnet alongside existing signatures.",
+      "schemes": "secp256k1 ECDSA, Ed25519",
+      "sources": [
+        {
+          "title": "Ripple: post-quantum readiness on the XRPL",
+          "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+          "date": "2026-04-20"
+        }
+      ]
+    },
+    {
+      "name": "Robinhood Chain",
+      "ticker": "ETH",
+      "layer": "L2",
+      "status": "none",
+      "summary": "No public post-quantum plan from Robinhood. It is an Arbitrum Orbit chain, so it would likely follow Arbitrum and Ethereum.",
+      "schemes": "ECDSA secp256k1",
+      "note": "Hashward vaults already give Robinhood Chain an opt-in, hash-based account at the application level.",
+      "sources": [
+        {
+          "title": "Chainstack: Robinhood Chain reference",
+          "url": "https://docs.chainstack.com/reference/robinhood-getting-started",
+          "secondary": true
+        }
+      ]
+    },
+    {
+      "name": "Avalanche",
+      "ticker": "AVAX",
+      "layer": "L1",
+      "status": "none",
+      "summary": "No roadmap from Ava Labs or the Avalanche Foundation. A community proposal was closed unmerged in February 2026.",
+      "schemes": "ECDSA secp256k1 (C-Chain)",
+      "sources": [
+        {
+          "title": "ACPs PR #278 (closed)",
+          "url": "https://github.com/avalanche-foundation/ACPs/pull/278",
+          "date": "2026-02-24"
+        }
+      ]
+    },
+    {
+      "name": "TON",
+      "ticker": "TON",
+      "layer": "L1",
+      "status": "none",
+      "summary": "No public post-quantum plan from the TON Foundation or core team was found.",
+      "schemes": "Ed25519",
+      "sources": []
+    }
+  ]
+}
